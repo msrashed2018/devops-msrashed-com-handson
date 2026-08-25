@@ -1,19 +1,19 @@
-# A single, flat ArgoCD Application — the naive starting point. Compare
-# to complete/root-app.yaml + complete/apps/*.yaml, which replace this one
-# Application with a root "app of apps" managing one child per environment.
+# Duplicated by hand from hub-app.yaml, differing only in `destination.name`
+# (the registered cluster name) — exactly the pattern that stops scaling
+# past a handful of clusters.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: hello-gitops
+  name: hello-gitops-spoke1
   namespace: argocd
 spec:
   project: default
   source:
     repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
     targetRevision: main
-    path: gitops-argocd/multi-env-app-of-apps/start
+    path: cicd-delivery/gitops-argocd/hub-and-spoke/complete/workload
   destination:
-    server: https://kubernetes.default.svc
+    name: spoke1
     namespace: hello-gitops
   syncPolicy:
     automated:

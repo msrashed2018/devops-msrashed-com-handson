@@ -1,0 +1,33 @@
+# Single source of truth for every example in this repo. Update this file in
+# the SAME change that adds, moves, or removes an example — README tables
+# (root + per-domain) are kept in sync with this by hand for now (no build
+# step in this repo), but THIS file is what's authoritative if they ever
+# drift, and what any future automated catalog (e.g. a devops.msrashed.com
+# page listing every hands-on example) would read.
+#
+# `domain` ids MUST match a domain id in devops.msrashed.com's
+# src/config/topics.yaml — that's the canonical vocabulary, don't invent a
+# parallel one here. An example that genuinely spans two domains still
+# picks ONE primary domain folder (same rule the website itself uses for
+# pillar folders vs. topics) — note the secondary relevance in the
+# example's own README, don't duplicate the directory.
+
+domains:
+  - id: cicd-delivery
+    title: CI/CD & Delivery
+    technologies:
+      - id: gitops-argocd
+        title: GitOps / ArgoCD
+        examples:
+          - id: app-of-apps
+            path: cicd-delivery/gitops-argocd/app-of-apps
+            teaches: App-of-Apps pattern + Kustomize overlays for dev/staging/prod promotion, with a manual production promotion gate
+            tutorial: https://devops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
+          - id: hub-and-spoke
+            path: cicd-delivery/gitops-argocd/hub-and-spoke
+            teaches: Hub-and-Spoke multi-cluster architecture — ApplicationSet Cluster generator fans one workload to every registered cluster
+            tutorial: https://devops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
+          - id: gitops-bridge
+            path: cicd-delivery/gitops-argocd/gitops-bridge
+            teaches: GitOps Bridge pattern — workload/addon split, cluster metadata selects per-cloud addon config
+            tutorial: https://devops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive

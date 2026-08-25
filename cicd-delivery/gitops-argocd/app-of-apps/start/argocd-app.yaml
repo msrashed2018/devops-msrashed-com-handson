@@ -1,16 +1,19 @@
+# A single, flat ArgoCD Application — the naive starting point. Compare
+# to complete/root-app.yaml + complete/apps/*.yaml, which replace this one
+# Application with a root "app of apps" managing one child per environment.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: hello-gitops-gcp
+  name: hello-gitops
   namespace: argocd
 spec:
   project: default
   source:
     repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
     targetRevision: main
-    path: gitops-argocd/multi-cloud-gitops-bridge/complete/workload
+    path: cicd-delivery/gitops-argocd/app-of-apps/start
   destination:
-    name: cloud-gcp-demo
+    server: https://kubernetes.default.svc
     namespace: hello-gitops
   syncPolicy:
     automated:

@@ -1,17 +1,20 @@
+# The "before" state: one hand-written Application per cluster. Works for
+# 2 clusters. Register a 3rd spoke and you copy-paste this file again,
+# by hand, forever — see complete/applicationset.yaml for the fix.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: hello-gitops-dev
+  name: hello-gitops-hub
   namespace: argocd
 spec:
   project: default
   source:
     repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
     targetRevision: main
-    path: gitops-argocd/multi-env-app-of-apps/complete/environments/dev
+    path: cicd-delivery/gitops-argocd/hub-and-spoke/complete/workload
   destination:
     server: https://kubernetes.default.svc
-    namespace: hello-gitops-dev
+    namespace: hello-gitops
   syncPolicy:
     automated:
       prune: true

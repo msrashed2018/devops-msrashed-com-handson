@@ -28,7 +28,7 @@ k3d cluster create spoke1
 # 2. Install ArgoCD on the hub only
 kubectl config use-context k3d-hub
 kubectl apply -f init/argocd-namespace.yaml
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 kubectl -n argocd wait --for=condition=available --timeout=180s deployment/argocd-server
 
 # 3. Log the argocd CLI into the hub (port-forward + admin password)

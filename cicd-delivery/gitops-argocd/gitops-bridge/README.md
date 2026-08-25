@@ -36,7 +36,7 @@ k3d cluster create cloud-gcp-demo
 
 kubectl config use-context k3d-hub
 kubectl apply -f init/argocd-namespace.yaml
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 kubectl -n argocd wait --for=condition=available --timeout=180s deployment/argocd-server
 
 kubectl -n argocd port-forward svc/argocd-server 8080:443 &

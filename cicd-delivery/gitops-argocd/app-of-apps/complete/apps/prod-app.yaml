@@ -14,7 +14,7 @@ spec:
   source:
     repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
     targetRevision: main
-    path: gitops-argocd/multi-env-app-of-apps/complete/environments/prod
+    path: cicd-delivery/gitops-argocd/app-of-apps/complete/environments/prod
   destination:
     server: https://kubernetes.default.svc
     namespace: hello-gitops-prod

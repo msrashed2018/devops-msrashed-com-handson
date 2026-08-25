@@ -27,7 +27,7 @@ complete/     — the pattern: base/ (shared manifests) + environments/{dev,stag
 # 1. Create a local cluster and install ArgoCD
 k3d cluster create gitops-demo
 kubectl apply -f init/argocd-namespace.yaml
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 kubectl -n argocd wait --for=condition=available --timeout=180s deployment/argocd-server
 
 # 2. Apply the App-of-Apps root — this ONE object creates every environment's Application

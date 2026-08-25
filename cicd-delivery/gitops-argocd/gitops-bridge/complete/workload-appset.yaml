@@ -20,7 +20,7 @@ spec:
       source:
         repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
         targetRevision: main
-        path: gitops-argocd/multi-cloud-gitops-bridge/complete/workload
+        path: cicd-delivery/gitops-argocd/gitops-bridge/complete/workload
       destination:
         server: '{{server}}'
         namespace: hello-gitops

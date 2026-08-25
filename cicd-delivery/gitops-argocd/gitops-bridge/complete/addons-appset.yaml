@@ -26,7 +26,7 @@ spec:
       source:
         repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
         targetRevision: main
-        path: 'gitops-argocd/multi-cloud-gitops-bridge/complete/addons/{{values.cloud}}'
+        path: 'cicd-delivery/gitops-argocd/gitops-bridge/complete/addons/{{values.cloud}}'
       destination:
         server: '{{server}}'
         namespace: hello-gitops
