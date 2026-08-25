@@ -1,0 +1,32 @@
+# This repo is PUBLIC — see .claude/rules/no-secrets-public-repo.md before
+# committing anything. These patterns are a backstop, not a substitute for
+# reviewing `git status`/`git diff` yourself before every commit.
+
+# Kubernetes / kind / k3d
+kubeconfig*
+*-kubeconfig*
+.kube/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+.terraform.lock.hcl
+
+# Ansible
+*.retry
+vault-pass*
+
+# Secrets / env / keys of any kind
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+!**/credentials*.example
+
+# OS / editor noise
+.DS_Store
+*.swp

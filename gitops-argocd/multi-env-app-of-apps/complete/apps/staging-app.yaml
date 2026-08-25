@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-gitops-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
+    targetRevision: main
+    path: gitops-argocd/multi-env-app-of-apps/complete/environments/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hello-gitops-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

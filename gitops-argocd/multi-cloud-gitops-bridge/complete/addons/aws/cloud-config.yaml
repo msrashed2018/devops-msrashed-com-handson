@@ -1,0 +1,14 @@
+# Stands in for a real addon (e.g. the AWS Load Balancer Controller, or
+# external-dns configured for Route53) — real cloud provisioning is out of
+# scope for a local demo, but the PATTERN is identical: addon config that
+# differs per cloud lives here, keyed by cloud, never as an if/else inside
+# a shared manifest.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-addon-config
+data:
+  cloud: aws
+  load-balancer-type: nlb
+  dns-provider: route53
+  container-registry: ecr

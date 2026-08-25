@@ -1,0 +1,35 @@
+# The Cluster generator: ArgoCD reads its own registered-cluster Secrets
+# (one per cluster added via `argocd cluster add`, labeled below) and
+# creates one Application per match — no manual per-cluster Application
+# file, ever. Register a 10th spoke cluster and it fans out automatically
+# on the next reconcile, zero YAML changes needed.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: hello-gitops-clusters
+  namespace: argocd
+spec:
+  generators:
+    - clusters:
+        selector:
+          matchLabels:
+            gitops-demo: "true"
+  template:
+    metadata:
+      name: 'hello-gitops-{{name}}'
+      namespace: argocd
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
+        targetRevision: main
+        path: gitops-argocd/multi-cluster-hub-spoke/complete/workload
+      destination:
+        server: '{{server}}'
+        namespace: hello-gitops
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

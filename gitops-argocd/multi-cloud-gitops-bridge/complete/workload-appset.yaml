@@ -1,0 +1,32 @@
+# The WORKLOAD fan-out: cloud-agnostic, identical everywhere. Every
+# registered cluster labeled gitops-demo=true gets the exact same app.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: hello-gitops-workload
+  namespace: argocd
+spec:
+  generators:
+    - clusters:
+        selector:
+          matchLabels:
+            gitops-demo: "true"
+  template:
+    metadata:
+      name: 'hello-gitops-workload-{{name}}'
+      namespace: argocd
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
+        targetRevision: main
+        path: gitops-argocd/multi-cloud-gitops-bridge/complete/workload
+      destination:
+        server: '{{server}}'
+        namespace: hello-gitops
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

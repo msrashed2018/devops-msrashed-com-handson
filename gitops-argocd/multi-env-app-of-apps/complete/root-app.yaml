@@ -1,0 +1,23 @@
+# The App-of-Apps root. Apply this ONE Application and ArgoCD discovers
+# and creates every child Application in apps/ automatically — that's the
+# entire pattern. Nothing else needs to be applied by hand.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-gitops-root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
+    targetRevision: main
+    path: gitops-argocd/multi-env-app-of-apps/complete/apps
+    directory:
+      recurse: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

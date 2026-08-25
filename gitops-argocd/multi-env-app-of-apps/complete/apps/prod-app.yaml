@@ -1,0 +1,23 @@
+# Deliberately NOT automated — no `syncPolicy.automated` block. Production
+# promotion in this example is a manual `argocd app sync hello-gitops-prod`
+# (or a click in the UI) after the change has been reviewed/merged — a
+# common real-world gate that dev/staging skip. The Application still
+# exists and shows OutOfSync the moment Git changes; nothing applies to
+# the live prod namespace until someone explicitly triggers the sync.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-gitops-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
+    targetRevision: main
+    path: gitops-argocd/multi-env-app-of-apps/complete/environments/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hello-gitops-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

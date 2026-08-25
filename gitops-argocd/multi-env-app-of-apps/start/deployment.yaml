@@ -1,0 +1,32 @@
+# The "before" state: one flat manifest set with hardcoded values, no
+# per-environment structure at all. To stand up staging and prod, the
+# naive next step is copy-pasting this whole directory 2 more times —
+# see the example README for why that's the problem this pattern solves.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-gitops
+  labels:
+    app: hello-gitops
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: hello-gitops
+  template:
+    metadata:
+      labels:
+        app: hello-gitops
+    spec:
+      containers:
+        - name: hello-gitops
+          image: nginxinc/nginx-unprivileged:1.27-alpine
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: html
+          configMap:
+            name: hello-gitops-html

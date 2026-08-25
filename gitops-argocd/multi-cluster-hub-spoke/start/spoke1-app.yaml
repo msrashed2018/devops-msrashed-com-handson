@@ -1,0 +1,23 @@
+# Duplicated by hand from hub-app.yaml, differing only in `destination.name`
+# (the registered cluster name) — exactly the pattern that stops scaling
+# past a handful of clusters.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-gitops-spoke1
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
+    targetRevision: main
+    path: gitops-argocd/multi-cluster-hub-spoke/complete/workload
+  destination:
+    name: spoke1
+    namespace: hello-gitops
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
