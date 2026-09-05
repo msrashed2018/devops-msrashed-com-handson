@@ -1,0 +1,9 @@
+services:
+  # OWASP Juice Shop: a deliberately, extensively vulnerable web app
+  # (https://owasp.org/www-project-juice-shop/) — the industry-standard
+  # target for practicing DAST tooling. Never expose this publicly; it's
+  # designed to be exploitable.
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "3000:3000"

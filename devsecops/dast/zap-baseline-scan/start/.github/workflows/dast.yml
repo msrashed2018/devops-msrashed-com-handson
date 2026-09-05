@@ -1,0 +1,17 @@
+name: DAST
+on: [push]
+
+jobs:
+  zap-scan:
+    runs-on: ubuntu-latest
+    steps:
+      # WRONG: this runs ZAP's ACTIVE full scan — which genuinely attacks
+      # the target, submitting forms and injecting payloads, sometimes
+      # triggering real state changes — directly against PROD_URL on
+      # every single push, with no distinction between a staging
+      # environment and production at all. See QUESTION.md.
+      - name: Run ZAP full active scan against production
+        run: |
+          docker run -t zaproxy/zap-stable zap-full-scan.py \
+            -t ${{ vars.PROD_URL }} \
+            -r zap-report.html

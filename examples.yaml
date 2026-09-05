@@ -2,15 +2,22 @@
 # the SAME change that adds, moves, or removes an example — README tables
 # (root + per-domain) are kept in sync with this by hand for now (no build
 # step in this repo), but THIS file is what's authoritative if they ever
-# drift, and what any future automated catalog (e.g. a devops.msrashed.com
+# drift, and what any future automated catalog (e.g. a craftops.msrashed.com
 # page listing every hands-on example) would read.
 #
-# `domain` ids MUST match a domain id in devops.msrashed.com's
+# `domain` ids MUST match a domain id in craftops.msrashed.com's
 # src/config/topics.yaml — that's the canonical vocabulary, don't invent a
 # parallel one here. An example that genuinely spans two domains still
 # picks ONE primary domain folder (same rule the website itself uses for
 # pillar folders vs. topics) — note the secondary relevance in the
 # example's own README, don't duplicate the directory.
+#
+# Exception: a topic with enough of its own demos can get a fully-separated
+# top-level folder named after the TOPIC (e.g. `devsecops`, a topics.yaml
+# topic id under the `security-compliance` domain) instead of nesting under
+# its domain folder — see .claude/rules/example-structure.md. Such a block
+# still carries a `taxonomyDomain` field naming the real topics.yaml domain
+# id, for metadata correctness, even though `id`/paths use the topic name.
 
 domains:
   - id: cicd-delivery
@@ -22,12 +29,133 @@ domains:
           - id: app-of-apps
             path: cicd-delivery/gitops-argocd/app-of-apps
             teaches: App-of-Apps pattern + Kustomize overlays for dev/staging/prod promotion, with a manual production promotion gate
-            tutorial: https://devops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
+            tutorial: https://craftops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
           - id: hub-and-spoke
             path: cicd-delivery/gitops-argocd/hub-and-spoke
             teaches: Hub-and-Spoke multi-cluster architecture — ApplicationSet Cluster generator fans one workload to every registered cluster
-            tutorial: https://devops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
+            tutorial: https://craftops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
           - id: gitops-bridge
             path: cicd-delivery/gitops-argocd/gitops-bridge
             teaches: GitOps Bridge pattern — workload/addon split, cluster metadata selects per-cloud addon config
-            tutorial: https://devops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
+            tutorial: https://craftops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
+
+  - id: devsecops
+    title: DevSecOps
+    taxonomyDomain: security-compliance
+    technologies:
+      - id: secret-scanning
+        title: Secret Scanning
+        examples:
+          - id: pre-commit-secret-scanning
+            path: devsecops/secret-scanning/pre-commit-secret-scanning
+            teaches: gitleaks + trufflehog as a local pre-commit hook and a CI backstop against hardcoded credentials (guided-practice example — QUESTION.md/ANSWER.md, no pre-built complete/)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/04-secrets-management-and-iam
+      - id: sast
+        title: SAST
+        examples:
+          - id: semgrep-sast-scan
+            path: devsecops/sast/semgrep-sast-scan
+            teaches: Semgrep taint analysis catching SQL/command injection, a custom rule, and diff-aware CI with SARIF upload to GitHub Code Scanning (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/02-sast-dast-sca
+          - id: sonarqube-quality-gate
+            path: devsecops/sast/sonarqube-quality-gate
+            teaches: Self-hosted SonarQube, a Quality Gate defined via the Web API ("Quality Gate as code"), enforced as a CI merge gate (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/02-sast-dast-sca
+      - id: sca
+        title: SCA
+        examples:
+          - id: dependency-vulnerability-scanning
+            path: devsecops/sca/dependency-vulnerability-scanning
+            teaches: pip-audit, transitive dependencies (the Log4Shell shape), CVSS-vs-reachability prioritization, Dependabot (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/02-sast-dast-sca
+      - id: dast
+        title: DAST
+        examples:
+          - id: zap-baseline-scan
+            path: devsecops/dast/zap-baseline-scan
+            teaches: Passive vs. active OWASP ZAP scans against OWASP Juice Shop, and the CI policy that keeps active scans off production (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/02-sast-dast-sca
+      - id: container-security
+        title: Container Security
+        examples:
+          - id: image-scanning-and-hardening
+            path: devsecops/container-security/image-scanning-and-hardening
+            teaches: Trivy image scanning, non-root/multi-stage Dockerfile hardening, SBOM generation, CI gating (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/03-container-and-kubernetes-security
+          - id: cis-docker-benchmark
+            path: devsecops/container-security/cis-docker-benchmark
+            teaches: Docker Bench for Security auditing runtime configuration — privileged mode, host PID, Docker socket mounts (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/03-container-and-kubernetes-security
+      - id: kubernetes-security
+        title: Kubernetes Security
+        examples:
+          - id: cluster-hardening
+            path: devsecops/kubernetes-security/cluster-hardening
+            teaches: RBAC least privilege, Pod Security Standards, default-deny NetworkPolicy (Calico), and OPA Gatekeeper combined into one hardening pass (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/03-container-and-kubernetes-security
+          - id: kyverno-policies
+            path: devsecops/kubernetes-security/kyverno-policies
+            teaches: "Kyverno's validate/mutate/generate policies (YAML-native), and an honest comparison against OPA Gatekeeper (guided-practice example)"
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/03-container-and-kubernetes-security
+          - id: kube-bench-cis-scan
+            path: devsecops/kubernetes-security/kube-bench-cis-scan
+            teaches: CIS Kubernetes Benchmark auditing with kube-bench, and the Kubernetes-specific shared-responsibility line on managed vs. self-managed clusters (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/03-container-and-kubernetes-security
+          - id: falco-runtime-detection
+            path: devsecops/kubernetes-security/falco-runtime-detection
+            teaches: Behavior-based runtime threat detection with Falco — what it catches that prevention-only controls structurally can't (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/03-container-and-kubernetes-security
+      - id: policy-as-code
+        title: Policy as Code
+        examples:
+          - id: opa-deep-dive
+            path: devsecops/policy-as-code/opa-deep-dive
+            teaches: OPA/Rego as a general-purpose policy engine — opa eval against a Terraform plan, Conftest against Kubernetes/Dockerfile, and OPA as a standalone authorization microservice (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/01-fundamentals-and-shift-left
+      - id: secrets-management
+        title: Secrets Management
+        examples:
+          - id: vault-dynamic-secrets
+            path: devsecops/secrets-management/vault-dynamic-secrets
+            teaches: HashiCorp Vault's KV and database secrets engines — unique, automatically-expiring, per-instance database credentials (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/04-secrets-management-and-iam
+          - id: sops-git-encryption
+            path: devsecops/secrets-management/sops-git-encryption
+            teaches: Mozilla SOPS + age — encrypting secrets so they're actually safe to commit to a GitOps repository (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/04-secrets-management-and-iam
+          - id: external-secrets-operator
+            path: devsecops/secrets-management/external-secrets-operator
+            teaches: Syncing Vault into a native Kubernetes Secret via External Secrets Operator, with automatic rotation propagation (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/04-secrets-management-and-iam
+      - id: iac-scanning
+        title: IaC Scanning
+        examples:
+          - id: terraform-misconfig-scanning
+            path: devsecops/iac-scanning/terraform-misconfig-scanning
+            teaches: tfsec + Checkov catching an unencrypted/public RDS instance and a wildcard IAM policy before terraform apply (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/05-cicd-pipeline-security-and-supply-chain
+      - id: supply-chain-security
+        title: Supply Chain Security
+        examples:
+          - id: sbom-and-artifact-signing
+            path: devsecops/supply-chain-security/sbom-and-artifact-signing
+            teaches: Syft SBOM generation, cosign key-based and keyless (OIDC) signing, and what a signature actually certifies (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/05-cicd-pipeline-security-and-supply-chain
+      - id: cicd-pipeline-security
+        title: CI/CD Pipeline Security
+        examples:
+          - id: github-actions-hardening
+            path: devsecops/cicd-pipeline-security/github-actions-hardening
+            teaches: Four real GitHub Actions vulnerabilities in one workflow file — pwn request, mutable action pinning, curl|bash, missing least-privilege permissions (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/05-cicd-pipeline-security-and-supply-chain
+          - id: full-devsecops-pipeline
+            path: devsecops/cicd-pipeline-security/full-devsecops-pipeline
+            teaches: "Capstone: every tool from this series orchestrated into one correctly-ordered, correctly-gated secure pipeline (guided-practice example)"
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/05-cicd-pipeline-security-and-supply-chain
+      - id: cloud-compliance
+        title: Cloud Compliance
+        examples:
+          - id: aws-prowler-scan
+            path: devsecops/cloud-compliance/aws-prowler-scan
+            teaches: Real compliance scanning (CIS, SOC 2) against a real AWS account, with least-privilege scan access and finding triage (guided-practice example)
+            tutorial: https://craftops.msrashed.com/tutorials/devsecops/06-compliance-and-cheatsheet

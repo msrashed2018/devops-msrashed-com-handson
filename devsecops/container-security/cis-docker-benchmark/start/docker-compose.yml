@@ -1,0 +1,15 @@
+# INSECURE — see QUESTION.md. Three real, common, dangerous RUNTIME flags —
+# distinct from anything a Dockerfile-focused scan (Trivy, see the
+# image-scanning-and-hardening demo) would ever catch, since these are
+# about how the container is RUN, not what's inside its image.
+services:
+  log-collector:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    privileged: true          # full host device/capability access
+    pid: host                 # shares the HOST's process namespace
+    volumes:
+      # mounting the Docker socket into a container is functionally
+      # equivalent to giving that container root on the HOST — see
+      # QUESTION.md Task 2
+      - /var/run/docker.sock:/var/run/docker.sock

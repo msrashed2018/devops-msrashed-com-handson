@@ -1,0 +1,20 @@
+# INSECURE — see QUESTION.md Task 2. Static config testing target for
+# Conftest — no live cluster involved here, this is pre-deploy, shift-left
+# testing of the manifest file itself.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders-api
+  template:
+    metadata:
+      labels:
+        app: orders-api
+    spec:
+      containers:
+        - name: orders-api
+          image: orders-api:latest

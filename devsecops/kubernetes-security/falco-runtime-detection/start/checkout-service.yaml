@@ -1,0 +1,17 @@
+# The target workload for this exercise — a normal, unremarkable pod.
+# Nothing "insecure" is configured here on purpose: this demo isn't about
+# fixing a misconfiguration, it's about DETECTING anomalous BEHAVIOR at
+# runtime, which is a fundamentally different, complementary layer to
+# everything static scanning/admission control (covered elsewhere in this
+# series) can do. See QUESTION.md.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: checkout-service
+  namespace: default
+  labels:
+    app: checkout-service
+spec:
+  containers:
+    - name: checkout-service
+      image: nginxdemos/hello:latest

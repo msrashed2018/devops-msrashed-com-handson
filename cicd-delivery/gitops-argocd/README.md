@@ -1,7 +1,7 @@
 # GitOps / ArgoCD examples
 
-Companion code for [GitOps Repository Structures & Advanced Patterns](https://devops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive)
-on devops.msrashed.com.
+Companion code for [GitOps Repository Structures & Advanced Patterns](https://craftops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive)
+on craftops.msrashed.com.
 
 | Example | Pattern |
 |---|---|

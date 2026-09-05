@@ -1,0 +1,37 @@
+# INSECURE — see QUESTION.md. Real, common mistakes: :latest tag, no
+# securityContext at all (runs as root, no capability dropping, writable
+# root filesystem), no resource limits.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-service
+  namespace: checkout
+  labels:
+    app: checkout-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkout-service
+  template:
+    metadata:
+      labels:
+        app: checkout-service
+    spec:
+      containers:
+        - name: checkout-service
+          image: nginxdemos/hello:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-service
+  namespace: checkout
+spec:
+  selector:
+    app: checkout-service
+  ports:
+    - port: 80
+      targetPort: 80

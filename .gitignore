@@ -2,6 +2,13 @@
 # committing anything. These patterns are a backstop, not a substitute for
 # reviewing `git status`/`git diff` yourself before every commit.
 
+# Claude Code project tooling — deliberately NOT published to this public
+# repo (agent-authoring rules/commands aren't part of what a reader clones
+# this repo for). Present locally, untracked in git. See CLAUDE.md's own
+# note near the top for the reasoning.
+.claude/
+CLAUDE.md
+
 # Kubernetes / kind / k3d
 kubeconfig*
 *-kubeconfig*
@@ -24,8 +31,27 @@ vault-pass*
 .env.*
 *.pem
 *.key
+age-key.txt
 *credentials*
 !**/credentials*.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.db
+
+# Generated scan/report/SBOM artifacts a learner produces while working
+# through a demo locally — not meant to be committed back to the repo
+sbom.json
+*-sbom.json
+*.sarif
+*-report.html
+*-report.txt
+coverage.xml
+.coverage
+prowler-output/
 
 # OS / editor noise
 .DS_Store

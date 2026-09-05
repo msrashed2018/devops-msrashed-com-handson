@@ -7,7 +7,7 @@ Simulated locally with two k3d clusters standing in for "AWS" and "GCP."
 
 **Prerequisites:** [k3d](https://k3d.io/), `kubectl`, the [`argocd` CLI](https://argo-cd.readthedocs.io/en/stable/cli_installation/).
 
-**Related tutorial:** [GitOps Repository Structures & Advanced Patterns](https://devops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive)
+**Related tutorial:** [GitOps Repository Structures & Advanced Patterns](https://craftops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive)
 
 ## Repository structure
 

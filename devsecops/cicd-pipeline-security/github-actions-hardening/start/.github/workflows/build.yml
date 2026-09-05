@@ -1,0 +1,25 @@
+# INSECURE — see QUESTION.md. Four real, distinct problems live in this one
+# file, each matching a genuine, documented incident pattern. Find all four
+# before opening ANSWER.md.
+name: Build and Test
+
+on: pull_request_target
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Get changed files
+        uses: some-org/changed-files-action@v3
+
+      - name: Install coverage uploader
+        run: curl -s https://coverage-vendor.example.com/install.sh | bash
+
+      - name: Run tests
+        run: |
+          npm install
+          npm test

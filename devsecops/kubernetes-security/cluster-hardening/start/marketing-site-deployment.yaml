@@ -1,0 +1,25 @@
+# A low-risk, internet-facing workload in a completely separate namespace —
+# used in QUESTION.md to demonstrate that, with no NetworkPolicy anywhere in
+# the cluster, it can freely reach the checkout namespace's Service too.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: marketing-site
+  namespace: marketing-site
+  labels:
+    app: marketing-site
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: marketing-site
+  template:
+    metadata:
+      labels:
+        app: marketing-site
+    spec:
+      containers:
+        - name: marketing-site
+          image: nginxdemos/hello:latest
+          ports:
+            - containerPort: 80

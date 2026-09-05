@@ -1,0 +1,25 @@
+# INSECURE — see QUESTION.md. This is the exact pattern behind a real
+# February 2026 incident: an RCE in a workload whose ServiceAccount had
+# broad "get secrets" access across namespaces let an attacker extract
+# database credentials, API keys, and TLS certificates within minutes of
+# initial compromise. Binding cluster-admin to a CI ServiceAccount "to get
+# things working" turns any compromise of that credential — a very real,
+# common attack vector — into full cluster takeover.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ci-deployer
+  namespace: checkout
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ci-deployer-cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: ci-deployer
+    namespace: checkout
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io

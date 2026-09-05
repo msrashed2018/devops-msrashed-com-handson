@@ -1,0 +1,23 @@
+# INSECURE — see QUESTION.md. Real, common gaps: no resource requests/limits
+# at all, and a mutable image tag. Deliberately fixable EITHER by rejecting
+# it (like OPA Gatekeeper does, in the cluster-hardening demo) OR by
+# Kyverno's distinguishing feature: automatically MUTATING it into
+# compliance instead of just failing the deploy. See QUESTION.md.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-notifier
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-notifier
+  template:
+    metadata:
+      labels:
+        app: order-notifier
+    spec:
+      containers:
+        - name: order-notifier
+          image: nginxdemos/hello:latest
