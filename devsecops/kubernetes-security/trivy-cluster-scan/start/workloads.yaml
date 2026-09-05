@@ -1,0 +1,76 @@
+# A small, realistic mix of real problems spread across THREE separate
+# workloads in DIFFERENT namespaces — deliberately, since the whole point
+# of this demo is scanning a cluster as one inventory, not one workload at
+# a time. See QUESTION.md.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: checkout
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: reporting
+---
+# Problem 1: an old base image with real, known CVEs (vulnerability finding)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-service
+  namespace: checkout
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: checkout-service}
+  template:
+    metadata:
+      labels: {app: checkout-service}
+    spec:
+      containers:
+        - name: checkout-service
+          image: node:18-buster
+          command: ["sleep", "infinity"]
+---
+# Problem 2: a Pod running as root with no securityContext at all
+# (misconfiguration finding)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: reporting-worker
+  namespace: reporting
+spec:
+  containers:
+    - name: reporting-worker
+      image: alpine:3.20
+      command: ["sleep", "infinity"]
+---
+# Problem 3: a plaintext-looking value in a ConfigMap that should have been
+# a Secret (exposed-secret-shaped finding) — a safe, publicly-documented
+# example key, never a real one
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: reporting-config
+  namespace: reporting
+data:
+  AWS_ACCESS_KEY_ID: "AKIAIOSFODNN7EXAMPLE"
+---
+# Problem 4: an over-broad RBAC binding (RBAC assessment finding)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: reporting-sa
+  namespace: reporting
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: reporting-sa-cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: reporting-sa
+    namespace: reporting
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io

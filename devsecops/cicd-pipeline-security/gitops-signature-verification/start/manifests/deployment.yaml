@@ -1,0 +1,21 @@
+# An UNSIGNED public image — nobody involved in this exercise ever signed
+# it with the key this demo's Kyverno policy will require. This is the
+# realistic case: an arbitrary public image reference sitting in a
+# manifest, with nothing verifying it's actually the artifact this
+# organization's own trusted pipeline produced.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-service
+  namespace: checkout
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: checkout-service}
+  template:
+    metadata:
+      labels: {app: checkout-service}
+    spec:
+      containers:
+        - name: checkout-service
+          image: nginxdemos/hello:latest

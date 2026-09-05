@@ -44,6 +44,11 @@ Chapter key (linked once here, referenced by short name in the table below): [Fu
 | 18 | [`cicd-pipeline-security`](cicd-pipeline-security/) | [`github-actions-hardening`](cicd-pipeline-security/github-actions-hardening/) | ✅ | CI/CD & Supply Chain Security | GitHub Actions |
 | 19 | `cicd-pipeline-security` | [`full-devsecops-pipeline`](cicd-pipeline-security/full-devsecops-pipeline/) (capstone) | ✅ | CI/CD & Supply Chain Security | everything above, one GitHub Actions workflow |
 | 20 | [`cloud-compliance`](cloud-compliance/) | [`aws-prowler-scan`](cloud-compliance/aws-prowler-scan/) | ✅ | Compliance & Cheat Sheet | Prowler |
+| 21 | `supply-chain-security` | [`dependency-track-continuous-monitoring`](supply-chain-security/dependency-track-continuous-monitoring/) | ✅ | beyond the tutorial | Dependency-Track |
+| 22 | `sca` | [`snyk-vulnerability-management`](sca/snyk-vulnerability-management/) | ✅ | beyond the tutorial | Snyk |
+| 23 | `supply-chain-security` | [`github-native-attestation`](supply-chain-security/github-native-attestation/) | ✅ | beyond the tutorial | GitHub Artifact Attestations |
+| 24 | `kubernetes-security` | [`trivy-cluster-scan`](kubernetes-security/trivy-cluster-scan/) | ✅ | beyond the tutorial | Trivy (`trivy k8s`) |
+| 25 | `cicd-pipeline-security` | [`gitops-signature-verification`](cicd-pipeline-security/gitops-signature-verification/) | ✅ | beyond the tutorial | cosign, Kyverno, ArgoCD |
 
 **Also see:** [`questions.md`](https://craftops.msrashed.com/tutorials/devsecops/questions) for the
 tutorial's own interview-style self-check questions, and the

@@ -1,0 +1,21 @@
+# INSECURE — see QUESTION.md. ArgoCD itself never verifies WHERE an image
+# actually came from — it happily syncs whatever image reference sits in
+# git, signed or not. This is the exact trust gap SolarWinds exploited,
+# reproduced at the GitOps-deploy layer specifically.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: checkout-service
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
+    targetRevision: main
+    path: devsecops/cicd-pipeline-security/gitops-signature-verification/start/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: checkout
+  syncPolicy:
+    automated:
+      selfHeal: true
