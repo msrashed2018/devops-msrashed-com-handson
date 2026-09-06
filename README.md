@@ -1,4 +1,4 @@
-# devops-msrashed-com-handson
+# craftops-handson
 
 Hands-on, runnable companion code for [craftops.msrashed.com](https://craftops.msrashed.com) — a DevOps /
 SRE / Platform Engineering tutorial and cheat-sheet site. Every example here is `git clone`-able and

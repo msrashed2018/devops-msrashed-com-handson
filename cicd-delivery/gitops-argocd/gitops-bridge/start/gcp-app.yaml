@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/msrashed2018/devops-msrashed-com-handson.git
+    repoURL: https://github.com/msrashed2018/craftops-handson.git
     targetRevision: main
     path: cicd-delivery/gitops-argocd/gitops-bridge/complete/workload
   destination:
