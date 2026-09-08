@@ -1,0 +1,11 @@
+# Bootstrap only, an empty, deployable CloudFormation stack, nothing built
+# yet. `start/` adds the naive baseline OU; `complete/` (built by you, per
+# QUESTION.md) adds the four SCPs as native CFN-managed resources.
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  AWS Organizations multi-account guardrails exercise, bootstrap stack (nothing built yet).
+
+Resources:
+  Placeholder:
+    Type: AWS::CloudFormation::WaitConditionHandle

@@ -1,0 +1,40 @@
+# The naive "before" state: a plain S3 bucket, made public, with ZERO
+# compliance tooling — no AWS Config, no rule, no remediation. Same
+# northwind-analytics scenario as the console/CLI/Terraform siblings (see
+# ../../TUTORIAL.md's "Why This Matters" — the 2017 Deep Root Analytics
+# exposure). QUESTION.md's exercise is to extend this into `complete/` by
+# adding AWS Config as a native CloudFormation-managed stack.
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  northwind-analytics data-export bucket — naive baseline, no compliance monitoring (deliberately).
+
+Resources:
+  ExportsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "northwind-analytics-exports-cfn-demo-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false
+
+  ExportsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ExportsBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: PublicReadGetObject
+            Effect: Allow
+            Principal: "*"
+            Action: s3:GetObject
+            Resource: !Sub "${ExportsBucket.Arn}/*"
+
+Outputs:
+  BucketName:
+    Value: !Ref ExportsBucket
+  BucketArn:
+    Value: !GetAtt ExportsBucket.Arn

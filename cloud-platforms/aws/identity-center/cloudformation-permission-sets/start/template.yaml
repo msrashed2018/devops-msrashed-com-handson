@@ -1,0 +1,38 @@
+# The naive "before" state: a real IAM user with an access key, the legacy
+# pattern ../../TUTORIAL.md's "Why This Matters" argues against, expressed
+# as native CloudFormation.
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  IAM Identity Center permission sets exercise, naive baseline: a legacy IAM user with an access key.
+
+Resources:
+  LegacyPlatformEngineerUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: northwind-legacy-platform-engineer
+      Policies:
+        - PolicyName: legacy-platform-engineer-readonly
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ReadOnlyPlatformAccess
+                Effect: Allow
+                Action:
+                  - ec2:Describe*
+                  - logs:GetLogEvents
+                  - logs:FilterLogEvents
+                  - logs:DescribeLogGroups
+                  - logs:DescribeLogStreams
+                Resource: "*"
+
+  LegacyPlatformEngineerAccessKey:
+    Type: AWS::IAM::AccessKey
+    Properties:
+      UserName: !Ref LegacyPlatformEngineerUser
+
+Outputs:
+  LegacyUserName:
+    Value: !Ref LegacyPlatformEngineerUser
+  LegacyAccessKeyId:
+    Value: !Ref LegacyPlatformEngineerAccessKey

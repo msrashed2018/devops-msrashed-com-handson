@@ -18,6 +18,13 @@
 # its domain folder — see .claude/rules/example-structure.md. Such a block
 # still carries a `taxonomyDomain` field naming the real topics.yaml domain
 # id, for metadata correctness, even though `id`/paths use the topic name.
+#
+# Exception 2: a technology with too many independently-example-worthy
+# services to list flat (currently `cloud-platforms` -> `aws`) nests a
+# `groups: [{id, title, examples: [...]}]` list under the technology instead
+# of a flat `examples: [...]` list — one group per service (e.g. `config`,
+# `iam`, `s3`), each service directory also carrying a TUTORIAL.md. See
+# .claude/rules/example-structure.md's "Service groups" section.
 
 domains:
   - id: cicd-delivery
@@ -38,6 +45,72 @@ domains:
             path: cicd-delivery/gitops-argocd/gitops-bridge
             teaches: GitOps Bridge pattern — workload/addon split, cluster metadata selects per-cloud addon config
             tutorial: https://craftops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive
+
+  - id: cloud-platforms
+    title: Cloud Platforms
+    technologies:
+      - id: aws
+        title: AWS
+        groups:
+          - id: config
+            title: AWS Config
+            examples:
+              - id: console-driven-compliance-setup
+                path: cloud-platforms/aws/config/console-driven-compliance-setup
+                teaches: Enabling AWS Config, adding the S3_BUCKET_LEVEL_PUBLIC_ACCESS_PROHIBITED managed rule, and wiring auto-remediation entirely through the AWS Console (guided-practice example)
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: cli-driven-compliance-automation
+                path: cloud-platforms/aws/config/cli-driven-compliance-automation
+                teaches: The same continuous-compliance + auto-remediation setup scripted end-to-end with the aws configservice CLI (guided-practice example)
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: terraform-compliance-as-code
+                path: cloud-platforms/aws/config/terraform-compliance-as-code
+                teaches: The same pattern expressed as Terraform HCL (aws_config_configuration_recorder, aws_config_config_rule, aws_config_remediation_configuration) — compliance as code (guided-practice example)
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: cloudformation-compliance-as-code
+                path: cloud-platforms/aws/config/cloudformation-compliance-as-code
+                teaches: "The same pattern expressed as a native AWS::Config::* CloudFormation stack — the AWS-native IaC path, no third-party provider dependency (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+
+          - id: organizations
+            title: AWS Organizations & AWS Control Tower
+            examples:
+              - id: console-driven-multi-account-guardrails
+                path: cloud-platforms/aws/organizations/console-driven-multi-account-guardrails
+                teaches: "Building an OU structure and attaching service control policies (deny leaving the org, deny disabling CloudTrail, region restriction, root lockdown) entirely through the AWS Organizations console (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: cli-driven-multi-account-guardrails
+                path: cloud-platforms/aws/organizations/cli-driven-multi-account-guardrails
+                teaches: "The same multi-account guardrail pattern scripted end-to-end with the aws organizations CLI (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: terraform-multi-account-guardrails
+                path: cloud-platforms/aws/organizations/terraform-multi-account-guardrails
+                teaches: "The same pattern expressed as Terraform HCL (aws_organizations_policy, aws_organizations_policy_attachment) with a for_each over a guardrail map (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: cloudformation-multi-account-guardrails
+                path: cloud-platforms/aws/organizations/cloudformation-multi-account-guardrails
+                teaches: "The same pattern expressed as a native AWS::Organizations::* CloudFormation stack, the AWS-native IaC path (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+
+          - id: identity-center
+            title: AWS IAM Identity Center
+            examples:
+              - id: console-driven-permission-sets
+                path: cloud-platforms/aws/identity-center/console-driven-permission-sets
+                teaches: "Migrating a legacy IAM user with a long-lived access key to a centrally managed permission set and account assignment, entirely through the IAM Identity Center console (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: cli-driven-permission-sets
+                path: cloud-platforms/aws/identity-center/cli-driven-permission-sets
+                teaches: "The same migration scripted end-to-end with the aws sso-admin and aws identitystore CLI, including explicit permission-set provisioning (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: terraform-permission-sets
+                path: cloud-platforms/aws/identity-center/terraform-permission-sets
+                teaches: "The same migration expressed as Terraform HCL (aws_ssoadmin_permission_set, aws_ssoadmin_account_assignment), removing the legacy IAM user in the same change (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
+              - id: cloudformation-permission-sets
+                path: cloud-platforms/aws/identity-center/cloudformation-permission-sets
+                teaches: "The same migration expressed as a native AWS::SSO::* / AWS::IdentityStore::* CloudFormation stack, the AWS-native IaC path (guided-practice example)"
+                tutorial: https://craftops.msrashed.com/tutorials/aws-cloud-architecture/01-fundamentals-and-account-structure
 
   - id: devsecops
     title: DevSecOps

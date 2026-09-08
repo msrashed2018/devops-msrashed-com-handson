@@ -1,0 +1,11 @@
+# Bootstrap only — an empty, deployable CloudFormation stack, nothing built
+# yet. `start/` adds the naive/vulnerable baseline; `complete/` (built by
+# you, per QUESTION.md) adds AWS Config as a native CFN-managed stack.
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  AWS Config CloudFormation compliance-as-code exercise — bootstrap stack (nothing built yet).
+
+Resources:
+  Placeholder:
+    Type: AWS::CloudFormation::WaitConditionHandle

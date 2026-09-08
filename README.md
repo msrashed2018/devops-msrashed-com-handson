@@ -16,10 +16,11 @@ this repo — the table below is kept in sync with it by hand; if they ever disa
 | CI/CD & Delivery | GitOps / ArgoCD | [`hub-and-spoke`](cicd-delivery/gitops-argocd/hub-and-spoke/) | Hub-and-Spoke multi-cluster management with ApplicationSet cluster generators | [GitOps Repository Structures & Advanced Patterns](https://craftops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive) |
 | CI/CD & Delivery | GitOps / ArgoCD | [`gitops-bridge`](cicd-delivery/gitops-argocd/gitops-bridge/) | GitOps Bridge pattern — addons/workloads split driving clusters across multiple "clouds" from one repo | [GitOps Repository Structures & Advanced Patterns](https://craftops.msrashed.com/tutorials/11-automation-cicd-gitops/15-gitops-repository-patterns-deep-dive) |
 | DevSecOps | *(20 examples across 10 technology folders)* | see [`devsecops/README.md`](devsecops/README.md) | Guided-practice hands-on labs for the full DevSecOps tutorial series — secret scanning, SAST/DAST/SCA, container/Kubernetes security, secrets management, IaC scanning, supply chain security, and a capstone GitHub Actions pipeline | [DevSecOps series](https://craftops.msrashed.com/tutorials/devsecops) |
+| Cloud Platforms | AWS *(3 services so far: Config, Organizations & Control Tower, IAM Identity Center; 12 practice-mode examples total)* | see [`cloud-platforms/README.md`](cloud-platforms/README.md) | Per-AWS-service hands-on labs, each service gets a comprehensive standalone `TUTORIAL.md` plus up to 4 guided-practice examples teaching the same real scenario via Console, CLI, Terraform, and CloudFormation | [AWS Cloud Architecture series](https://craftops.msrashed.com/tutorials/aws-cloud-architecture) |
 
-More domains and technologies (Infrastructure as Code → Terraform/Ansible, Cloud Platforms → AWS/GCP/Azure,
-and others) are added as their matching tutorials are written or extended — see
-`.claude/commands/add-example.md` for how a new one gets added consistently.
+More domains and technologies (Infrastructure as Code → Terraform/Ansible, GCP, Azure, and others) are
+added as their matching tutorials are written or extended — see `.claude/commands/add-example.md` for
+how a new one gets added consistently.
 
 ## Repository structure
 
@@ -45,6 +46,13 @@ after the topic instead of nesting under its domain — `devsecops/` (topic id u
 **guided-practice examples**: instead of a pre-built `complete/`, they ship a `QUESTION.md` (the
 exercise) and `ANSWER.md` (the reference walkthrough), and you build `complete/` yourself. See
 `.claude/rules/example-structure.md` for the full contract.
+
+**Second exception:** `cloud-platforms/aws/` nests one extra "service" level
+(`cloud-platforms/aws/<service>/<example-name>/`) since AWS has too many independently-example-worthy
+services to list flat — each service directory carries a comprehensive standalone `TUTORIAL.md` plus up
+to four sibling guided-practice examples teaching the same real scenario via Console, CLI, Terraform, and
+CloudFormation. See `.claude/rules/example-structure.md`'s "Service groups"/"Practice modes" sections and
+`.claude/rules/aws-handson.md`.
 
 Every example is independently runnable — you don't need anything from a sibling example. See each
 example's own README for exact prerequisites and commands.

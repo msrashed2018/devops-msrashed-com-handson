@@ -1,0 +1,12 @@
+# Bootstrap only, an empty, deployable CloudFormation stack, nothing built
+# yet. `start/` adds the legacy IAM user baseline; `complete/` (built by you,
+# per QUESTION.md) adds the IAM Identity Center replacement as native
+# CFN-managed resources.
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  IAM Identity Center permission sets exercise, bootstrap stack (nothing built yet).
+
+Resources:
+  Placeholder:
+    Type: AWS::CloudFormation::WaitConditionHandle

@@ -1,0 +1,32 @@
+# The naive "before" state: creates the northwind-workloads OU with ZERO
+# custom SCPs attached. Real CloudFormation, just missing the guardrail
+# layer QUESTION.md asks you to add in complete/template.yaml.
+#
+# CloudFormation has no built-in way to look up "the current organization's
+# root ID" the way Terraform's data source does — you supply it as a
+# parameter, obtained first with:
+#   aws organizations list-roots --query "Roots[0].Id" --output text
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  AWS Organizations multi-account guardrails exercise, naive baseline: one OU, no SCPs.
+
+Parameters:
+  OrganizationRootId:
+    Type: String
+    Description: >-
+      The organization root ID this OU nests under (from `aws organizations list-roots`).
+      This template must be deployed from the organization's management account.
+    AllowedPattern: "^r-[0-9a-z]{4,32}$"
+
+Resources:
+  WorkloadsOU:
+    Type: AWS::Organizations::OrganizationalUnit
+    Properties:
+      Name: northwind-workloads
+      ParentId: !Ref OrganizationRootId
+
+Outputs:
+  WorkloadsOUId:
+    Description: The ID of the northwind-workloads OU
+    Value: !Ref WorkloadsOU
